@@ -2,8 +2,14 @@ import logo from '../../assets/img/logo.png';
 import logoWhatsapp from '../../assets/img/logo-whatsapp.png';
 import { FaFacebook, FaInstagram } from 'react-icons/fa';
 import ReactWhatsapp, { FloatingWhatsApp } from 'react-floating-whatsapp';
+import { useState } from 'react';
+import useCont from '../../hooks/useCont';
+import Resumen from '../Resumen';
 
 export default function Footer() {
+      const [mostrarResumen, setMostrarResumen] = useState(false);
+      const { handleAgregarPedido, handleAddCart, producto, pedido } = useCont();
+
     return (
         <footer className="bg-[#fefbf5] border-t border-neutral-200 py-12 mt-20 text-gray-700">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-center md:text-left">
@@ -45,6 +51,33 @@ export default function Footer() {
                 </div>
 
             </div>
+            <button
+                onClick={() => setMostrarResumen(true)}
+                className="fixed bottom-20 right-9 transform -translate-y-1/2 bg-[#34C6F3] hover:bg-[#28b0dc] text-white p-4 rounded-full shadow-lg z-50"
+                title="Ver carrito"
+            >
+                {/* Badge de cantidad */}
+                {pedido.length > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md z-50">
+                        {pedido.length}
+                    </span>
+                )}
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                >
+                    <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.3 5.4a1 1 0 001 .6h11.4a1 1 0 001-.6L20 13M9 21h.01M15 21h.01"
+                    />
+                </svg>
+            </button>
             <FloatingWhatsApp
                 phoneNumber="5493513222522"
                 accountName="DecoImanes"
@@ -77,7 +110,22 @@ export default function Footer() {
                 }}
             />
 
+      <aside
+        className={`fixed top-0 right-0 h-full w-72 bg-gray-100 shadow-lg p-6 transform transition-transform duration-300 z-50
+    ${mostrarResumen ? 'translate-x-0' : 'translate-x-full'}
+  `}
+      >
+        {/* Botón cerrar */}
+        <button
+          onClick={() => setMostrarResumen(false)}
+          className="absolute top-4 right-4 text-gray-600 hover:text-red-500 transition"
+          title="Cerrar resumen"
+        >
+          ✕
+        </button>
 
+        <Resumen />
+      </aside>
         </footer>
     );
 }

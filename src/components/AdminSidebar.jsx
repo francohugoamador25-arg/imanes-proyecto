@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 
 
@@ -54,9 +54,8 @@ const AdminSidebar = () => {
     ];
 
     return (
-        <Box sx={{ display: 'flex' }}>
+        <Box sx={{ display: 'flex' }} className="">
             <CssBaseline />
-
             <Drawer
                 variant="permanent"
                 open={open}
@@ -77,7 +76,17 @@ const AdminSidebar = () => {
                         justifyContent: open ? 'flex-end' : 'center',
                         px: 1,
                     }}
+                className='bg-red'
                 >
+
+                    <Link to='/' style={{ textDecoration: 'none', color: 'inherit', flexGrow: 1 }}>
+                        {open && (
+                            <Typography variant="h7" noWrap component="div">
+                            Visitar sitio
+                            </Typography>
+                        )}
+                    </Link>
+
                     <IconButton onClick={handleDrawerToggle}>
                         <MenuIcon />
                     </IconButton>

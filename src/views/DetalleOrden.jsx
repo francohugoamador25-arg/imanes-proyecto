@@ -163,6 +163,7 @@ const DetalleOrden = () => {
                             {carrito.imagenes?.length > 0 && (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-2">
                                     {carrito.imagenes.map((img, index) => (
+                                        // URL DE .ENV VITE_API_URL
                                         <img
                                             key={index}
                                             src={`${urlImage}${img}`}

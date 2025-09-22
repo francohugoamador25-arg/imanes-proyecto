@@ -31,6 +31,7 @@ import EjemplosPanel from "./components/EjemplosAdmin/EjemplosPanel";
 import CombosAdmin from "./views/CombosAdmin";
 import CreateProducto from "./views/CreateProducto";
 import Combos from "./views/Combos";
+import ComboStore from "./components/Combos/ComboStore";
 
 const router = createBrowserRouter([
   {
@@ -39,6 +40,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Inicio /> },
       { path: "/product", element: <Product /> },
+      { path: "/combos/", element: <ComboStore /> },
       { path: "/combos/:id", element: <Combos /> },
       { path: "/como-comprar", element: <ComoComprar /> },
       { path: "/contacto", element: <Contacto /> },

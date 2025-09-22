@@ -32,7 +32,6 @@ export default function ComoComprar() {
     <div className="px-4 sm:px-6 lg:px-8 py-10" id='como-comprar'>
             <h2 className="text-2xl font-bold text-[#EF2B2D] py-6 text-center">Galeria de ejemplos</h2>
       <div className="mx-auto px-6 lg:px-8 w-full">
-        <GaleriaSwiper />
 
         <div className=" px-6">
           {/* First Column */}

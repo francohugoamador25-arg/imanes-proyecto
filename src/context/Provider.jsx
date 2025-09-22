@@ -22,14 +22,22 @@ const Provider = ({ children }) => {
     const [pedido, setPedido] = useState([]);
     const [carrito, setCarrito] = useState([]);
 
-    const getProducto = async () => {
-        try {
-            const { data } = await clienteAxios('/api/productos');
-            let producto = data.data[0];
-            setProducto(producto);
-        } catch (error) {
-        }
-    };
+const getProducto = async () => {
+    try {
+        const { data } = await clienteAxios.get('/api/productos', {
+            params: {
+                categoria_id: 1,   // 🔹 acá filtrás por categoría
+                per_page: 20       // opcional, cantidad por página
+            }
+        });
+        
+        console.log(data.data); // productos de categoría 1
+        setProducto(data.data[0]); // si querés solo el primero
+    } catch (error) {
+        console.error(error);
+    }
+};
+
 
     const handleAgregarPedido = carrito => {
         setPedido(prev => [...prev, carrito]);

@@ -16,7 +16,7 @@ const Popup = () => {
   className="bg-white text-red-600 hover:bg-red-100 px-6 py-3 cursor-pointer rounded-md font-semibold shadow-md transition  flex items-center gap-2"
 >
   <Tag className="w-5 h-5" />
-  Ver precios
+  Precios
 </button>
 
       <AnimatePresence>
